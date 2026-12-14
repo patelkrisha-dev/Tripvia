@@ -11,6 +11,8 @@ import {
   Wallet
 } from "lucide-react";
 
+import API_URL from "../api";
+
 function Settings() {
   const navigate = useNavigate();
 
@@ -66,7 +68,7 @@ function Settings() {
       setMessage("");
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/settings",
+        `${API_URL}/api/auth/settings`,
         {
           method: "PUT",
           headers: {

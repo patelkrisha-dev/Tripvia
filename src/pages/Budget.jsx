@@ -15,6 +15,8 @@ import {
   X
 } from "lucide-react";
 
+import API_URL from "../api";
+
 function Budget() {
 
   const [trips, setTrips] = useState([]);
@@ -42,7 +44,7 @@ function Budget() {
       try {
 
         const response = await fetch(
-          "http://localhost:5000/api/trips",
+          `${API_URL}/api/trips`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -88,7 +90,7 @@ function Budget() {
     try {
 
       const response = await fetch(
-        `http://localhost:5000/api/trips/${tripId}/expenses`,
+        `${API_URL}/api/trips/${tripId}/expenses`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -126,7 +128,7 @@ function Budget() {
       try {
 
         const response = await fetch(
-          `http://localhost:5000/api/trips/${selectedTripId}/expenses`,
+          `${API_URL}/api/trips/${selectedTripId}/expenses`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -207,8 +209,8 @@ function Budget() {
       const isEditing = Boolean(editingExpenseId);
 
       const url = isEditing
-        ? `http://localhost:5000/api/trips/${selectedTripId}/expenses/${editingExpenseId}`
-        : `http://localhost:5000/api/trips/${selectedTripId}/expenses`;
+        ? `${API_URL}/api/trips/${selectedTripId}/expenses/${editingExpenseId}`
+        : `${API_URL}/api/trips/${selectedTripId}/expenses`;
 
       const response = await fetch(url, {
 
@@ -280,7 +282,7 @@ function Budget() {
       setError("");
 
       const response = await fetch(
-        `http://localhost:5000/api/trips/${selectedTripId}/expenses/${expenseId}`,
+        `${API_URL}/api/trips/${selectedTripId}/expenses/${expenseId}`,
         {
           method: "DELETE",
           headers: {

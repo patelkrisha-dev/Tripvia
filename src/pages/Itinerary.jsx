@@ -1,5 +1,7 @@
+
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import API_URL from "../api";
 
 import {
   MapPin,
@@ -47,7 +49,7 @@ function Itinerary() {
       try {
 
         const tripResponse = await fetch(
-          `http://localhost:5000/api/trips/${tripId}`,
+          `${API_URL}/api/trips/${tripId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -64,7 +66,7 @@ function Itinerary() {
         setTrip(tripData.trip || tripData);
 
         const response = await fetch(
-          `http://localhost:5000/api/trips/${tripId}/itinerary`,
+          `${API_URL}/api/trips/${tripId}/itinerary`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -170,7 +172,7 @@ function Itinerary() {
   async function checkConflicts(dayIndex, startTime, endTime) {
 
     const response = await fetch(
-      `http://localhost:5000/api/trips/${tripId}/itinerary/check-conflicts`,
+      `${API_URL}/api/trips/${tripId}/itinerary/check-conflicts`,
       {
         method: "POST",
         headers: {
@@ -246,8 +248,8 @@ function Itinerary() {
       const isEditing = Boolean(editingActivityId);
 
       const url = isEditing
-        ? `http://localhost:5000/api/trips/itinerary/${editingActivityId}`
-        : `http://localhost:5000/api/trips/${tripId}/itinerary`;
+        ? `${API_URL}/api/trips/itinerary/${editingActivityId}`
+        : `${API_URL}/api/trips/${tripId}/itinerary`;
 
       const response = await fetch(url, {
 
@@ -318,7 +320,7 @@ function Itinerary() {
     try {
 
       const response = await fetch(
-        `http://localhost:5000/api/trips/itinerary/${itemId}`,
+        `${API_URL}/api/trips/itinerary/${itemId}`,
         {
           method: "DELETE",
           headers: {

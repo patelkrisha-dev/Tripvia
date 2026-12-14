@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { useLocation, useNavigate } from "react-router-dom";
+import API_URL from "../api";
 
 function CreateTrip() {
 
@@ -47,7 +48,7 @@ function CreateTrip() {
 
       // Send trip details to backend
       const response = await fetch(
-        "http://localhost:5000/api/trips",
+        `${API_URL}/api/trips`,
         {
           method: "POST",
 

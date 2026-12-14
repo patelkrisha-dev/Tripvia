@@ -35,17 +35,26 @@ const allowedOrigins = (
   process.env.FRONTEND_URL || "http://localhost:5173"
 )
   .split(",")
-  .map((origin) => origin.trim());
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
 // Security headers
 app.use(helmet());
 
-// CORS
-app.use(cors({
-  origin: allowedOrigins,
+// CORS configuration
+const corsOptions = {
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error("Not allowed by CORS"));
+    }
+  },
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
   allowedHeaders: ["Content-Type", "Authorization"]
-}));
+};
+
+app.use(cors(corsOptions));
 
 // Request size limit
 app.use(express.json({
@@ -104,7 +113,6 @@ app.use("/api/ai", aiRoutes);
 
 // START SERVER
 const startServer = async () => {
-
   try {
 
     if (!process.env.JWT_SECRET) {
@@ -120,7 +128,13 @@ const startServer = async () => {
     // Create Socket.IO server
     const io = new Server(server, {
       cors: {
-        origin: allowedOrigins,
+        origin: (origin, callback) => {
+          if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+          } else {
+            callback(new Error("Not allowed by CORS"));
+          }
+        },
         methods: ["GET", "POST"]
       },
       maxHttpBufferSize: 1e6
@@ -130,7 +144,6 @@ const startServer = async () => {
 
     // SOCKET AUTHENTICATION
     io.use(async (socket, next) => {
-
       try {
 
         const token = socket.handshake.auth.token;
@@ -155,11 +168,8 @@ const startServer = async () => {
         next();
 
       } catch {
-
         next(new Error("Invalid or expired token"));
-
       }
-
     });
 
     // SOCKET CONNECTION
@@ -171,7 +181,6 @@ const startServer = async () => {
 
       // JOIN TRIP ROOM
       socket.on("joinTrip", async (tripId) => {
-
         try {
 
           if (!mongoose.Types.ObjectId.isValid(tripId)) {
@@ -218,7 +227,6 @@ const startServer = async () => {
           });
 
         }
-
       });
 
       // LEAVE TRIP ROOM
@@ -251,7 +259,6 @@ const startServer = async () => {
     process.exit(1);
 
   }
-
 };
 
 startServer();

@@ -14,6 +14,8 @@ import {
   Camera
 } from "lucide-react";
 
+import API_URL from "../api";
+
 function AITripPlanner() {
 
   const [destination, setDestination] = useState("");
@@ -63,7 +65,7 @@ function AITripPlanner() {
       setTravelPlan("");
 
       const response = await fetch(
-        "http://localhost:5000/api/ai/generate-plan",
+        `${API_URL}/api/ai/generate-plan`,
         {
           method: "POST",
 

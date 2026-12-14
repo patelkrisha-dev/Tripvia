@@ -1,5 +1,6 @@
 
 import { useState, useEffect, useCallback } from "react";
+import API_URL from "../api";
 
 import {
   Users,
@@ -38,7 +39,7 @@ function TravelGroups() {
 
       setError("");
 
-      const response = await fetch("http://localhost:5000/api/trips", {
+      const response = await fetch(`${API_URL}/api/trips`, {
         headers: {
           Authorization: `Bearer ${token}`
         }
@@ -58,7 +59,7 @@ function TravelGroups() {
 
       for (const trip of tripList) {
         const memberResponse = await fetch(
-          `http://localhost:5000/api/trips/${trip._id}/members`,
+          `${API_URL}/api/trips/${trip._id}/members`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -79,7 +80,7 @@ function TravelGroups() {
 
       // Load pending invitations
       const invitationResponse = await fetch(
-        "http://localhost:5000/api/trips/members/invitations/pending",
+        `${API_URL}/api/trips/members/invitations/pending`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -161,7 +162,7 @@ function TravelGroups() {
       setError("");
 
       const response = await fetch(
-        `http://localhost:5000/api/trips/${selectedTrip._id}/members`,
+        `${API_URL}/api/trips/${selectedTrip._id}/members`,
         {
           method: "POST",
           headers: {
@@ -194,7 +195,7 @@ function TravelGroups() {
   // Refresh members for one trip
   async function loadMembers(tripId) {
     const response = await fetch(
-      `http://localhost:5000/api/trips/${tripId}/members`,
+      `${API_URL}/api/trips/${tripId}/members`,
       {
         headers: {
           Authorization: `Bearer ${token}`
@@ -221,7 +222,7 @@ function TravelGroups() {
       setAcceptingId(invitationId);
 
       const response = await fetch(
-        `http://localhost:5000/api/trips/${tripId}/members/accept`,
+        `${API_URL}/api/trips/${tripId}/members/accept`,
         {
           method: "PUT",
           headers: {
@@ -254,7 +255,7 @@ function TravelGroups() {
       setError("");
 
       const response = await fetch(
-        `http://localhost:5000/api/trips/members/${memberId}`,
+        `${API_URL}/api/trips/members/${memberId}`,
         {
           method: "DELETE",
           headers: {

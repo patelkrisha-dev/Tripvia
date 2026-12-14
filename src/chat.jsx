@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import socket from "./socket";
+import API_URL from "./api";
 
 function Chat({ tripId, token }) {
 
@@ -18,7 +19,7 @@ function Chat({ tripId, token }) {
       try {
 
         const response = await fetch(
-          `http://localhost:5000/api/trips/${tripId}/chat`,
+          `${API_URL}/api/trips/${tripId}/chat`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -74,7 +75,7 @@ function Chat({ tripId, token }) {
     try {
 
       const response = await fetch(
-        `http://localhost:5000/api/trips/${tripId}/chat`,
+        `${API_URL}/api/trips/${tripId}/chat`,
         {
           method: "POST",
           headers: {

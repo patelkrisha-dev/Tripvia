@@ -1,7 +1,9 @@
+
 import { io } from "socket.io-client";
+import API_URL from "./api";
 
 // Create Socket.IO connection
-const socket = io("http://localhost:5000", {
+const socket = io(API_URL, {
   autoConnect: false
 });
 

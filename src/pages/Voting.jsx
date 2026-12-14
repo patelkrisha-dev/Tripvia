@@ -9,6 +9,8 @@ import {
   Users
 } from "lucide-react";
 
+import API_URL from "../api";
+
 function Voting() {
   const [trips, setTrips] = useState([]);
   const [selectedTripId, setSelectedTripId] = useState("");
@@ -37,7 +39,7 @@ function Voting() {
     async function loadTrips() {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/trips",
+          `${API_URL}/api/trips`,
           { headers: getHeaders() }
         );
 
@@ -73,7 +75,7 @@ function Voting() {
     async function loadPolls() {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/trips/${selectedTripId}/polls`,
+          `${API_URL}/api/trips/${selectedTripId}/polls`,
           { headers: getHeaders() }
         );
 
@@ -164,7 +166,7 @@ function Voting() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/trips/${selectedTripId}/polls`,
+        `${API_URL}/api/trips/${selectedTripId}/polls`,
         {
           method: "POST",
           headers: getHeaders(),
@@ -201,7 +203,7 @@ function Voting() {
   async function votePoll(pollId, optionId) {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/trips/polls/${pollId}/vote`,
+        `${API_URL}/api/trips/polls/${pollId}/vote`,
         {
           method: "POST",
           headers: getHeaders(),
@@ -235,7 +237,7 @@ function Voting() {
   async function showResults(pollId) {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/trips/polls/${pollId}/results`,
+        `${API_URL}/api/trips/polls/${pollId}/results`,
         { headers: getHeaders() }
       );
 

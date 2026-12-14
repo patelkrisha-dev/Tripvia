@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import { useNavigate } from "react-router-dom";
+import API_URL from "../api";
 
 function MyTrips() {
 
@@ -84,7 +85,7 @@ function MyTrips() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/trips",
+          `${API_URL}/api/trips`,
           {
             method: "GET",
             headers: {

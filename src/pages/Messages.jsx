@@ -13,6 +13,7 @@ import {
   MapPin
 } from "lucide-react";
 
+import API_URL from "../api";
 import socket from "../socket";
 
 function Messages() {
@@ -32,7 +33,6 @@ function Messages() {
   // Get login information
   const token = localStorage.getItem("token") || "";
   const user = JSON.parse(localStorage.getItem("user") || "{}");
-
 
   // SOCKET.IO AUTHENTICATION
   useEffect(() => {
@@ -61,7 +61,6 @@ function Messages() {
 
   }, [token]);
 
-
   // FETCH USER'S TRIPS
   useEffect(() => {
 
@@ -70,7 +69,7 @@ function Messages() {
       try {
 
         const response = await fetch(
-          "http://localhost:5000/api/trips",
+          `${API_URL}/api/trips`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -110,12 +109,10 @@ function Messages() {
 
   }, [token]);
 
-
   // Selected trip details
   const selectedGroup = chats.find(
     (chat) => chat._id === selectedChat
   );
-
 
   // FETCH MESSAGES AND JOIN TRIP ROOM
   useEffect(() => {
@@ -132,7 +129,7 @@ function Messages() {
       try {
 
         const response = await fetch(
-          `http://localhost:5000/api/trips/${selectedChat}/chat`,
+          `${API_URL}/api/trips/${selectedChat}/chat`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -160,7 +157,6 @@ function Messages() {
 
     };
 
-
     // Receive new messages
     const handleNewMessage = (newMessage) => {
 
@@ -184,7 +180,6 @@ function Messages() {
 
     };
 
-
     // Receive deleted message notification
     const handleMessageDeleted = (data) => {
 
@@ -196,12 +191,10 @@ function Messages() {
 
     };
 
-
     // Handle trip access errors
     const handleTripAccessError = (data) => {
       setError(data.message || "You cannot access this trip chat.");
     };
-
 
     // Register socket listeners
     socket.on("newMessage", handleNewMessage);
@@ -213,7 +206,6 @@ function Messages() {
 
     // Join selected trip room
     socket.emit("joinTrip", selectedChat);
-
 
     // Cleanup when changing trips or leaving page
     return () => {
@@ -230,7 +222,6 @@ function Messages() {
 
   }, [selectedChat, token]);
 
-
   // AUTO SCROLL TO LATEST MESSAGE
   useEffect(() => {
 
@@ -239,7 +230,6 @@ function Messages() {
     });
 
   }, [messages]);
-
 
   // SEND MESSAGE
   const sendMessage = async (event) => {
@@ -257,7 +247,7 @@ function Messages() {
     try {
 
       const response = await fetch(
-        `http://localhost:5000/api/trips/${selectedChat}/chat`,
+        `${API_URL}/api/trips/${selectedChat}/chat`,
         {
           method: "POST",
 
@@ -303,7 +293,6 @@ function Messages() {
 
   };
 
-
   // FORMAT MESSAGE TIME
   const formatTime = (date) => {
 
@@ -316,14 +305,12 @@ function Messages() {
 
   };
 
-
   // SEARCH CONVERSATIONS
   const filteredChats = chats.filter((chat) =>
     (chat.tripName || "").toLowerCase().includes(
       searchText.toLowerCase()
     )
   );
-
 
   return (
 
@@ -338,7 +325,6 @@ function Messages() {
         </div>
 
       </div>
-
 
       <div className="chat-container">
 
@@ -407,7 +393,6 @@ function Messages() {
 
         </div>
 
-
         {/* Chat Window */}
 
         <div className="chat-window">
@@ -455,13 +440,11 @@ function Messages() {
 
               </div>
 
-
               <div className="chat-messages">
 
                 <div className="chat-date-divider">
                   <span>Trip conversation</span>
                 </div>
-
 
                 {messages.map((item) => {
 
@@ -473,7 +456,6 @@ function Messages() {
 
                   const senderName =
                     item.sender?.name || (own ? "You" : "Trip member");
-
 
                   return (
 
@@ -516,16 +498,13 @@ function Messages() {
 
                 })}
 
-
                 <div ref={messagesEndRef} />
-
 
                 {messages.length === 0 && (
                   <p>No messages yet. Start the conversation!</p>
                 )}
 
               </div>
-
 
               <form
                 className="chat-input-area"
@@ -568,7 +547,6 @@ function Messages() {
         </div>
 
       </div>
-
 
       {(error || (!token ? "Please login to view messages." : "")) && (
         <p className="login-error">
